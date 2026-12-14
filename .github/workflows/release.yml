@@ -46,7 +46,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp app/build/outputs/apk/release/app-release.apk migration-$VERSION.apk
-          gh release create v$VERSION migration-$VERSION.apk --title v$VERSION --generate-notes --target ${{ github.sha }}
+          BADGE='[<img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="60">](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/${{ github.repository }})'
+          gh release create v$VERSION migration-$VERSION.apk --title v$VERSION --notes "$BADGE" --generate-notes --target ${{ github.sha }}
 
       - name: Tell Obtainium about the release
         continue-on-error: true
