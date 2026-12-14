@@ -1,0 +1,54 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'io.github.wuttttta.migration'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'io.github.wuttttta.migration'
+        minSdk 26
+        targetSdk 35
+        // CI passes -PappVersionCode / -PappVersionName; local builds get a dev version.
+        versionCode((findProperty('appVersionCode') ?: '1') as int)
+        versionName(findProperty('appVersionName') ?: '0.0.0-dev')
+    }
+
+    signingConfigs {
+        release {
+            // The keystore committed in signing/ signs every CI build with the same key,
+            // so each release installs over the previous one. It only identifies this
+            // sideloaded app, so it is not a secret.
+            storeFile rootProject.file('signing/release.p12')
+            storeType 'pkcs12'
+            storePassword 'migration'
+            keyAlias 'migration'
+            keyPassword 'migration'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    dependenciesInfo {
+        includeInApk false
+        includeInBundle false
+    }
+}
+
+dependencies {
+    // QR encoder only; nothing in it touches the network.
+    implementation 'com.google.zxing:core:3.5.3'
+}

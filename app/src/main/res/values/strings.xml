@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Migration</string>
+    <string name="loading">Reading installed apps…</string>
+    <string name="count">%1$d of %2$d apps</string>
+    <string name="all">All</string>
+    <string name="none">None</string>
+    <string name="hint">Apps you installed yourself. Untick the ones you don\'t want on the new phone.</string>
+    <string name="share">Share links</string>
+    <string name="show_qr">Show QR codes</string>
+    <string name="part">%1$d / %2$d</string>
+    <string name="prev">◀ Back</string>
+    <string name="next">Next ▶</string>
+    <string name="qr_hint">Scan with the new phone\'s camera. Tap the code for the next one.</string>
+    <string name="qr_desc">QR code with a link to the app list</string>
+</resources>
