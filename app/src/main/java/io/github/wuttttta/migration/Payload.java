@@ -55,6 +55,14 @@ final class Payload {
         return out;
     }
 
+    /** A downloaded list, as a one-code export with the paste code as its id. */
+    static Part fromDownload(String pasteCode, byte[] deflated) throws Exception {
+        String data = Base64.encodeToString(deflated, Base64.URL_SAFE | Base64.NO_PADDING | Base64.NO_WRAP);
+        List<Part> parts = find(PREFIX + pasteCode.toLowerCase(java.util.Locale.ROOT) + ".1.1." + data);
+        if (parts.isEmpty()) throw new IllegalStateException("unreadable list");
+        return parts.get(0);
+    }
+
     static List<Export.App> decode(String data) throws Exception {
         byte[] in = Base64.decode(data, Base64.URL_SAFE | Base64.NO_PADDING | Base64.NO_WRAP);
         Inflater inf = new Inflater(true);

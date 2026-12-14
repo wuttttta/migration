@@ -234,7 +234,7 @@ public class ScanActivity extends Activity {
             }
             String text = decode(luma, w, h);
             if (text == null) return;
-            if (Payload.find(text).isEmpty()) {
+            if (Payload.find(text).isEmpty() && Pastebox.find(text) == null) {
                 runOnUiThread(() -> status.setText(R.string.not_ours));
                 return;
             }

@@ -15,11 +15,15 @@
     <string name="prev">◀ Back</string>
     <string name="next">Next ▶</string>
     <string name="qr_hint">On the new phone: Migration → Import apps → Scan. Tap the code for the next one.</string>
+    <string name="qr_hint_remote">On the new phone: Migration → Import apps → Scan.\nThe list is encrypted on this phone and stored on pastebox for 7 days. The key is only in this code: anyone who photographs it in that time can read the list.</string>
+    <string name="uploading">Uploading…</string>
+    <string name="upload_failed">Couldn\'t upload the list (%1$s). Show offline QR codes instead? They need no internet but there may be several.</string>
+    <string name="offline_codes">Offline codes</string>
     <string name="qr_desc">QR code with part of the app list</string>
 
     <!-- New phone -->
     <string name="import_title">Import apps</string>
-    <string name="import_help">1. Install Migration on the old phone too and tap “Show QR codes” there.\n\n2. Tap Scan here and point the camera at each code.\n\n3. Tap Install next to the apps you want.\n\nThe list goes from screen to camera only: this app has no internet access.</string>
+    <string name="import_help">1. Install Migration on the old phone too and tap “Show QR codes” there.\n\n2. Tap Scan here and point the camera at each code.\n\n3. Tap Install next to the apps you want.\n\nThe list is encrypted on the old phone before it\'s uploaded; only the QR code has the key.</string>
     <string name="scan">Scan</string>
     <string name="scan_next">Scan next code</string>
     <string name="paste">Paste</string>
@@ -36,6 +40,11 @@
     <string name="find">Find</string>
     <string name="installed">Installed</string>
     <string name="no_store">No app store on this phone</string>
+    <string name="downloading">Downloading the encrypted list…</string>
+    <string name="downloaded">List decrypted</string>
+    <string name="expired">This code has expired (lists are kept for 7 days). Export again on the old phone.</string>
+    <string name="download_failed">Couldn\'t download the list (%1$s). Check the internet connection and scan again.</string>
+    <string name="decrypt_failed">Couldn\'t decrypt the list. Scan the code again.</string>
     <string name="scan_hint">Point the camera at a code on the old phone</string>
     <string name="no_camera">Can\'t use the camera. Allow it in Settings, or use Paste.</string>
     <string name="camera_error">Camera error: %1$s</string>

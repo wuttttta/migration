@@ -109,6 +109,11 @@ final class Export {
     }
 
     static String encode(List<App> apps) {
+        return Base64.encodeToString(deflate(apps), Base64.URL_SAFE | Base64.NO_PADDING | Base64.NO_WRAP);
+    }
+
+    /** The list as raw-deflated UTF-8 text, one app per line. */
+    static byte[] deflate(List<App> apps) {
         StringBuilder sb = new StringBuilder();
         for (App a : apps) {
             if (sb.length() > 0) sb.append('\n');
@@ -126,7 +131,7 @@ final class Export {
             n += d.deflate(buf, n, buf.length - n);
         }
         d.end();
-        return Base64.encodeToString(buf, 0, n, Base64.URL_SAFE | Base64.NO_PADDING | Base64.NO_WRAP);
+        return java.util.Arrays.copyOf(buf, n);
     }
 
     /** Short random id, so the importing phone can tell this export's codes from an older one's. */

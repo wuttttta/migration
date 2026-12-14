@@ -39,6 +39,7 @@ public class ImportActivity extends Activity {
     private CheckBox hideDone;
     private ListView list;
     private int installedCount;
+    private boolean downloading;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -97,6 +98,11 @@ public class ImportActivity extends Activity {
     }
 
     private void add(String text) {
+        java.util.regex.Matcher remote = Pastebox.find(text);
+        if (remote != null) {
+            download(remote.group(1), remote.group(2));
+            return;
+        }
         List<Payload.Part> parts = Payload.find(text);
         if (parts.isEmpty()) {
             Toast.makeText(this, R.string.not_ours, Toast.LENGTH_LONG).show();
@@ -109,6 +115,42 @@ public class ImportActivity extends Activity {
                 ? getString(R.string.already_have, last.part, last.total)
                 : getString(R.string.added, last.part, last.total), Toast.LENGTH_SHORT).show();
         refresh();
+    }
+
+    /** Fetches the encrypted list from pastebox and decrypts it here. */
+    private void download(String code, String key) {
+        downloading = true;
+        scan.setEnabled(false);
+        status.setText(R.string.downloading);
+        android.os.Handler main = new android.os.Handler(android.os.Looper.getMainLooper());
+        new Thread(() -> {
+            String error = null;
+            Payload.Part part = null;
+            try {
+                part = Payload.fromDownload(code, Pastebox.download(code, key));
+            } catch (java.io.IOException e) {
+                error = "expired".equals(e.getMessage())
+                        ? getString(R.string.expired)
+                        : getString(R.string.download_failed, e.getMessage());
+            } catch (Exception e) {
+                error = getString(R.string.decrypt_failed);
+            }
+            Payload.Part got = part;
+            String err = error;
+            main.post(() -> {
+                if (isDestroyed()) return;
+                downloading = false;
+                scan.setEnabled(true);
+                if (got != null) {
+                    store.add(got);
+                    Toast.makeText(this, R.string.downloaded, Toast.LENGTH_SHORT).show();
+                    refresh();
+                } else {
+                    refresh();
+                    new AlertDialog.Builder(this).setMessage(err).setPositiveButton(android.R.string.ok, null).show();
+                }
+            });
+        }).start();
     }
 
     private boolean installed(String pkg) {
@@ -142,7 +184,7 @@ public class ImportActivity extends Activity {
         hideDone.setVisibility(any ? View.VISIBLE : View.GONE);
         findViewById(R.id.forget).setVisibility(any ? View.VISIBLE : View.GONE);
         if (!any) {
-            status.setText(R.string.import_title);
+            status.setText(downloading ? R.string.downloading : R.string.import_title);
             scan.setText(R.string.scan);
             return;
         }
@@ -159,7 +201,7 @@ public class ImportActivity extends Activity {
         } else {
             scan.setText(R.string.scan);
         }
-        status.setText(head);
+        status.setText(downloading ? getString(R.string.downloading) : head);
     }
 
     private void install(Export.App a) {

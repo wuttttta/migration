@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Only for scanning the codes on the new phone. No internet permission: nothing leaves
-         the phones. -->
+    <!-- Scanning the codes on the new phone. -->
     <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Only to upload / download the encrypted list on pastebox (Pastebox.java). -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-feature
         android:name="android.hardware.camera"
         android:required="false" />

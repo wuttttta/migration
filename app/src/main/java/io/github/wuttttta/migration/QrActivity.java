@@ -22,6 +22,7 @@ import java.util.Map;
 /** Shows the export links as QR codes, one at a time, at full brightness. */
 public class QrActivity extends Activity {
     static final String LINKS = "links";
+    static final String REMOTE = "remote";
     private static final String PAGE = "page";
 
     private ArrayList<String> links;
@@ -45,6 +46,9 @@ public class QrActivity extends Activity {
         getWindow().setAttributes(lp);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
+        if (getIntent().getBooleanExtra(REMOTE, false)) {
+            ((TextView) findViewById(R.id.hint)).setText(R.string.qr_hint_remote);
+        }
         qr = findViewById(R.id.qr);
         part = findViewById(R.id.part);
         findViewById(R.id.prev).setOnClickListener(v -> show(page - 1));

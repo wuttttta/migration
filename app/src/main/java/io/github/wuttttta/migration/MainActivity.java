@@ -1,6 +1,7 @@
 package io.github.wuttttta.migration;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.drawable.Drawable;
@@ -51,10 +52,7 @@ public class MainActivity extends Activity {
         findViewById(R.id.open_import).setOnClickListener(v -> startActivity(new Intent(this, ImportActivity.class)));
         findViewById(R.id.all).setOnClickListener(v -> selectAll(true));
         findViewById(R.id.none).setOnClickListener(v -> selectAll(false));
-        showQr.setOnClickListener(v -> {
-            ArrayList<String> codes = Export.codes(selected());
-            startActivity(new Intent(this, QrActivity.class).putStringArrayListExtra(QrActivity.LINKS, codes));
-        });
+        showQr.setOnClickListener(v -> upload());
         share.setOnClickListener(v -> {
             String text = String.join("\n\n", Export.codes(selected()));
             Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text);
@@ -75,6 +73,43 @@ public class MainActivity extends Activity {
                 apps.addAll(found);
                 adapter.notifyDataSetChanged();
                 updateCount();
+            });
+        }).start();
+    }
+
+    /** Encrypts the list, puts it on pastebox and shows one QR code; offline codes if that fails. */
+    private void upload() {
+        List<Export.App> chosen = selected();
+        showQr.setEnabled(false);
+        showQr.setText(R.string.uploading);
+        Handler main = new Handler(Looper.getMainLooper());
+        new Thread(() -> {
+            String code = null, error = null;
+            try {
+                code = Pastebox.upload(Export.deflate(chosen));
+            } catch (Exception e) {
+                error = String.valueOf(e.getMessage());
+            }
+            String got = code, err = error;
+            main.post(() -> {
+                if (isDestroyed()) return;
+                showQr.setText(R.string.show_qr);
+                updateCount();
+                if (got != null) {
+                    ArrayList<String> one = new ArrayList<>();
+                    one.add(got);
+                    startActivity(new Intent(this, QrActivity.class)
+                            .putStringArrayListExtra(QrActivity.LINKS, one)
+                            .putExtra(QrActivity.REMOTE, true));
+                } else {
+                    new AlertDialog.Builder(this)
+                            .setMessage(getString(R.string.upload_failed, err))
+                            .setPositiveButton(R.string.offline_codes, (d, w) -> startActivity(
+                                    new Intent(this, QrActivity.class)
+                                            .putStringArrayListExtra(QrActivity.LINKS, Export.codes(chosen))))
+                            .setNegativeButton(android.R.string.cancel, null)
+                            .show();
+                }
             });
         }).start();
     }
