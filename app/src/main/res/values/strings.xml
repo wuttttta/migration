@@ -1,16 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Migration</string>
+
+    <!-- Old phone -->
+    <string name="open_import">New phone? Import apps ›</string>
     <string name="loading">Reading installed apps…</string>
     <string name="count">%1$d of %2$d apps</string>
     <string name="all">All</string>
     <string name="none">None</string>
     <string name="hint">Apps you installed yourself. Untick the ones you don\'t want on the new phone.</string>
-    <string name="share">Share links</string>
+    <string name="share">Share as text</string>
     <string name="show_qr">Show QR codes</string>
     <string name="part">%1$d / %2$d</string>
     <string name="prev">◀ Back</string>
     <string name="next">Next ▶</string>
-    <string name="qr_hint">Scan with the new phone\'s camera. Tap the code for the next one.</string>
-    <string name="qr_desc">QR code with a link to the app list</string>
+    <string name="qr_hint">On the new phone: Migration → Import apps → Scan. Tap the code for the next one.</string>
+    <string name="qr_desc">QR code with part of the app list</string>
+
+    <!-- New phone -->
+    <string name="import_title">Import apps</string>
+    <string name="import_help">1. Install Migration on the old phone too and tap “Show QR codes” there.\n\n2. Tap Scan here and point the camera at each code.\n\n3. Tap Install next to the apps you want.\n\nThe list goes from screen to camera only: this app has no internet access.</string>
+    <string name="scan">Scan</string>
+    <string name="scan_next">Scan next code</string>
+    <string name="paste">Paste</string>
+    <string name="forget">Forget list</string>
+    <string name="forget_confirm">Remove the imported app list from this phone?</string>
+    <string name="hide_done">Hide done</string>
+    <string name="done">Done</string>
+    <string name="progress">%1$d of %2$d apps done</string>
+    <string name="missing">Scanned %1$d of %2$d codes. Still missing: %3$s</string>
+    <string name="added">Added code %1$d of %2$d</string>
+    <string name="already_have">Code %1$d of %2$d was already added</string>
+    <string name="not_ours">That isn\'t a Migration code</string>
+    <string name="install">Install</string>
+    <string name="find">Find</string>
+    <string name="installed">Installed</string>
+    <string name="no_store">No app store on this phone</string>
+    <string name="scan_hint">Point the camera at a code on the old phone</string>
+    <string name="no_camera">Can\'t use the camera. Allow it in Settings, or use Paste.</string>
+    <string name="camera_error">Camera error: %1$s</string>
 </resources>

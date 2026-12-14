@@ -17,21 +17,20 @@ import java.util.Set;
 import java.util.zip.Deflater;
 
 /**
- * Reads the installed apps and packs a selection of them into import-page links, one link
- * per QR code.
+ * Reads the installed apps and packs a selection of them into codes, one per QR code.
  *
- * Link format (docs/index.html decodes it):
- *   BASE_URL#1.&lt;export id&gt;.&lt;part&gt;.&lt;total parts&gt;.&lt;data&gt;
+ * Code format (Payload decodes it):
+ *   MIG1.&lt;export id&gt;.&lt;part&gt;.&lt;total parts&gt;.&lt;data&gt;
  * where data is base64url (no padding) of raw-deflated UTF-8 text, one app per line:
  *   package \t label [\t installer]
- * The installer is left out when it is the Play Store.
+ * The installer is left out when it is the Play Store. Codes stay on the phones: no URL,
+ * nothing goes over the network.
  */
 final class Export {
-    static final String BASE_URL = "https://wuttttta.github.io/migration/";
     static final String PLAY = "com.android.vending";
 
-    /** Most base64 characters per link: keeps each QR code small enough to scan off a screen. */
-    private static final int MAX_DATA = 1000;
+    /** Most base64 characters per code: keeps each QR code small enough to scan off a screen. */
+    private static final int MAX_DATA = 800;
 
     static final class App {
         final String pkg;
@@ -86,8 +85,8 @@ final class Export {
         }
     }
 
-    /** Splits the apps into as few links as fit within MAX_DATA each. */
-    static ArrayList<String> links(List<App> apps) {
+    /** Splits the apps into as few codes as fit within MAX_DATA each. */
+    static ArrayList<String> codes(List<App> apps) {
         List<List<App>> chunks = new ArrayList<>();
         List<App> cur = new ArrayList<>();
         for (App a : apps) {
@@ -102,11 +101,11 @@ final class Export {
         if (!cur.isEmpty()) chunks.add(cur);
 
         String id = newId();
-        ArrayList<String> links = new ArrayList<>();
+        ArrayList<String> codes = new ArrayList<>();
         for (int i = 0; i < chunks.size(); i++) {
-            links.add(BASE_URL + "#1." + id + "." + (i + 1) + "." + chunks.size() + "." + encode(chunks.get(i)));
+            codes.add(Payload.PREFIX + id + "." + (i + 1) + "." + chunks.size() + "." + encode(chunks.get(i)));
         }
-        return links;
+        return codes;
     }
 
     static String encode(List<App> apps) {
@@ -130,7 +129,7 @@ final class Export {
         return Base64.encodeToString(buf, 0, n, Base64.URL_SAFE | Base64.NO_PADDING | Base64.NO_WRAP);
     }
 
-    /** Short random id, so the import page can tell this export's parts from an older one's. */
+    /** Short random id, so the importing phone can tell this export's codes from an older one's. */
     private static String newId() {
         String abc = "abcdefghijklmnopqrstuvwxyz0123456789";
         SecureRandom r = new SecureRandom();

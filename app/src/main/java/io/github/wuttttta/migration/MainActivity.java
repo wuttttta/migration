@@ -48,14 +48,15 @@ public class MainActivity extends Activity {
             updateCount();
         });
 
+        findViewById(R.id.open_import).setOnClickListener(v -> startActivity(new Intent(this, ImportActivity.class)));
         findViewById(R.id.all).setOnClickListener(v -> selectAll(true));
         findViewById(R.id.none).setOnClickListener(v -> selectAll(false));
         showQr.setOnClickListener(v -> {
-            ArrayList<String> links = Export.links(selected());
-            startActivity(new Intent(this, QrActivity.class).putStringArrayListExtra(QrActivity.LINKS, links));
+            ArrayList<String> codes = Export.codes(selected());
+            startActivity(new Intent(this, QrActivity.class).putStringArrayListExtra(QrActivity.LINKS, codes));
         });
         share.setOnClickListener(v -> {
-            String text = String.join("\n\n", Export.links(selected()));
+            String text = String.join("\n\n", Export.codes(selected()));
             Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text);
             startActivity(Intent.createChooser(send, getString(R.string.share)));
         });
